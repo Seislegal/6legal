@@ -42,26 +42,22 @@ footer a{color:var(--oro-cl)}
 
 <main>
 <!-- ============================================================
-  DATOS DE LA FIRMA: edite SOLO este bloque. Lo que deje vacío ('')
-  aparece resaltado en amarillo en la página hasta que lo complete.
+  DATOS DE LA FIRMA: edite SOLO este bloque. Si agrega un dato nuevo
+  que quede vacío (''), aparecerá resaltado en amarillo hasta completarlo.
   ============================================================ -->
 <script>
 const FIRMA={
-  razon:'',          // Ej.: 6 LEGAL ABOGADOS Y CONSULTORES S.A.S.
-  nit:'',            // Ej.: 901.234.567-8
-  domicilio:'',      // Ej.: Calle 00 # 00-00, Barranquilla, Atlántico
-  telefono:'',       // Opcional. Si lo deja vacío, la línea se oculta.
-  responsable:'',    // Ej.: Socio responsable de protección de datos
-  fecha:'',          // Fecha de entrada en vigor. Ej.: 15 de enero de 2027
-  conserva_consulta:'1 año',
-  conserva_expediente:'10 años'
+  responsable:'Área administrativa',   // Área que atiende consultas y reclamos
+  fecha:'octubre de 2026',             // Mes desde el cual rige la política
+  conserva_consulta:'1 año',           // Consultas que no pasan a contrato
+  conserva_expediente:'10 años'        // Expedientes de clientes, desde que termina la relación
 };
 </script>
 
 <div id="pendientes" role="alert">Aviso para los administradores: esta página tiene datos sin completar (resaltados en amarillo). Complételos en el bloque FIRMA de <code>politica-datos.html</code> antes de publicar. Este aviso desaparece solo cuando no queda nada pendiente.</div>
 
 <h1>Política de Tratamiento de Datos Personales</h1>
-<p class="meta"><strong>6 LEGAL – Abogados y Consultores</strong><br>Versión 1.0 · Vigente desde el <span data-f="fecha">[FECHA DE ENTRADA EN VIGOR]</span></p>
+<p class="meta"><strong>6 LEGAL – Abogados y Consultores</strong><br>Versión 1.0 · Vigente desde <span data-f="fecha">octubre de 2026</span></p>
 
 <h2>1. Marco normativo</h2>
 <p>Esta política se expide en cumplimiento de:</p>
@@ -76,12 +72,8 @@ const FIRMA={
 
 <h2>2. Responsable del Tratamiento</h2>
 <ul class="datos">
-  <li><strong>Razón social:</strong> <span data-f="razon">[RAZÓN SOCIAL]</span></li>
-  <li><strong>Nombre comercial:</strong> 6 LEGAL – Abogados y Consultores</li>
-  <li><strong>NIT:</strong> <span data-f="nit">[NIT]</span></li>
-  <li><strong>Domicilio:</strong> <span data-f="domicilio">[DIRECCIÓN, CIUDAD, DEPARTAMENTO]</span>, Colombia</li>
-  <li><strong>Correo para asuntos de datos personales:</strong> <a href="mailto:juridicoseislegal@gmail.com">juridicoseislegal@gmail.com</a></li>
-  <li data-opt="telefono"><strong>Teléfono:</strong> <span data-f="telefono"></span></li>
+  <li><strong>Responsable:</strong> 6 LEGAL – Abogados y Consultores, a través de los abogados que la integran.</li>
+  <li><strong>Correo electrónico para asuntos de datos personales:</strong> <a href="mailto:juridicoseislegal@gmail.com">juridicoseislegal@gmail.com</a></li>
   <li><strong>Sitio web:</strong> <span data-f="sitio"></span></li>
 </ul>
 <p>En adelante, «la Firma».</p>
@@ -197,8 +189,8 @@ const FIRMA={
 <p>Pueden ejercer estos derechos el Titular, sus causahabientes, su representante o apoderado, o quien actúe por estipulación a favor de otro, acreditando su calidad.</p>
 
 <h2>13. Consultas y reclamos</h2>
-<p><strong>Área responsable:</strong> <span data-f="responsable">[PERSONA O ÁREA RESPONSABLE]</span><br>
-<strong>Canal:</strong> <a href="mailto:juridicoseislegal@gmail.com">juridicoseislegal@gmail.com</a>, o por escrito en <span data-f="domicilio">[DIRECCIÓN]</span>.</p>
+<p><strong>Área responsable:</strong> <span data-f="responsable">Área administrativa</span><br>
+<strong>Canal:</strong> <a href="mailto:juridicoseislegal@gmail.com">juridicoseislegal@gmail.com</a></p>
 <p>La solicitud debe incluir: nombre e identificación del Titular, descripción clara de lo que solicita, dirección o correo de respuesta y, si aplica, los documentos que quiera hacer valer.</p>
 
 <h3>13.1. Consultas</h3>
@@ -244,8 +236,8 @@ const FIRMA={
 
 <h2>16. Conservación y supresión</h2>
 <ul>
-  <li>Los datos de consultas que no se convierten en contratación se conservan por <span data-f="conserva_consulta">[PLAZO]</span> desde la consulta y luego se suprimen o anonimizan.</li>
-  <li>Los datos de clientes y los expedientes se conservan durante la relación contractual y por <span data-f="conserva_expediente">[PLAZO]</span> desde su terminación, para atender obligaciones legales, contables y tributarias y posibles reclamaciones o acciones disciplinarias o judiciales relacionadas con el servicio.</li>
+  <li>Los datos de consultas que no se convierten en contratación se conservan por <span data-f="conserva_consulta">1 año</span> desde la consulta y luego se suprimen o anonimizan.</li>
+  <li>Los datos de clientes y los expedientes se conservan durante la relación contractual y por <span data-f="conserva_expediente">10 años</span> desde su terminación, para atender obligaciones legales, contables y tributarias y posibles reclamaciones o acciones disciplinarias o judiciales relacionadas con el servicio.</li>
   <li>Cuando termine la finalidad, o el Titular solicite la supresión y esta proceda, los datos se eliminan o anonimizan de forma segura, salvo que la ley o el contrato exijan conservarlos.</li>
   <li>La supresión no procede cuando el Titular tenga un deber legal o contractual de permanecer en la base de datos.</li>
 </ul>
@@ -284,7 +276,7 @@ const FIRMA={
 
 <script>
 (function(){
-  var F=window.FIRMA||{},pend=0;
+  var F=(typeof FIRMA!=='undefined'?FIRMA:{}),pend=0;
   if(!F.sitio&&/^https?:/.test(location.href)){F.sitio=location.origin+location.pathname.replace(/politica-datos\.html$/,'')}
   document.querySelectorAll('[data-f]').forEach(function(el){
     var v=F[el.dataset.f];
